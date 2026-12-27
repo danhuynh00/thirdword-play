@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Third Word</title>
+    <title>Word Travels</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
     <style>
@@ -13,7 +13,14 @@
       #unity-container canvas { width: 100%; height: 100%; display: block; touch-action: none; }
       #unity-footer { display: none; }
     </style>
-      <meta name="apple-mobile-web-app-title" content="Third Word">
+  <style>
+      #splash { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s;
+        background: linear-gradient(to top, #8FE0F0, #5AD5F3 10%, #1FC2F2 24%, #08A7EC 45%, #0292E2 70%, #0184D9); }
+      #splash img { width: 88%; max-width: 560px; margin-top: -12%; }
+      #splash-bar { width: 46%; max-width: 280px; height: 12px; margin-top: 9%; border-radius: 6px; background: rgba(255, 255, 255, 0.35); overflow: hidden; }
+      #splash-bar div { width: 0; height: 100%; border-radius: 6px; background: #FFCB2E; transition: width 0.3s; }
+    </style>
+      <meta name="apple-mobile-web-app-title" content="Word Travels">
     <link rel="apple-touch-icon" sizes="180x180" href="TemplateData/icon-180.png">
     <link rel="icon" type="image/png" sizes="512x512" href="TemplateData/icon-512.png">
   </head>
@@ -26,6 +33,7 @@
           <div id="unity-progress-bar-full"></div>
         </div>
       </div>
+      <div id="splash"><img src="TemplateData/logo.webp" alt="Word Travels"><div id="splash-bar"><div></div></div></div>
       <div id="unity-warning"> </div>
       <div id="unity-footer">
         <div id="unity-logo-title-footer"></div>
@@ -62,16 +70,16 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/c1a85cc50b1c939e0c8016a46e08fd3c.loader.js";
+      var loaderUrl = buildUrl + "/94bedaac2e0f8bbc66051329c5f49e90.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/90cb3625d440f56a8e7492b5ac333170.data.unityweb",
-        frameworkUrl: buildUrl + "/c4c0f687c409e19f55c74359fdccc4d7.framework.js.unityweb",
-        codeUrl: buildUrl + "/26448e267066b23bb5a9906a97fd52d5.wasm.unityweb",
+        dataUrl: buildUrl + "/6f7e08cab17669f3d0975eb0b1bc808e.data.unityweb",
+        frameworkUrl: buildUrl + "/f3c16eeabdefcca0045970f43fb47828.framework.js.unityweb",
+        codeUrl: buildUrl + "/5805e5984d05e2caa763add2dc6a6e63.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Third Word",
-        productVersion: "0.1.0",
+        productVersion: "2",
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
         //    alert("error " + err + " occurred at line " + line);
@@ -118,15 +126,15 @@
         
       }
 
-      document.querySelector("#unity-loading-bar").style.display = "block";
+      var opened = Date.now();
 
       var script = document.createElement("script");
       script.src = loaderUrl;
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
-          document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
+          document.querySelector("#splash-bar div").style.width = 100 * progress + "%";
               }).then((unityInstance) => {
-                document.querySelector("#unity-loading-bar").style.display = "none";
+                setTimeout(() => { var s = document.querySelector("#splash"); s.style.opacity = 0; setTimeout(() => s.remove(), 600); }, Math.max(400, 1500 - (Date.now() - opened)));
                 document.querySelector("#unity-fullscreen-button").onclick = () => {
                   unityInstance.SetFullscreen(1);
                 };
