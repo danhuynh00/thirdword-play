@@ -142,16 +142,16 @@ var road = (() => {
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/1dc5588216eead72d28228a466f30e05.loader.js";
+      var loaderUrl = buildUrl + "/a3a2029f7accd80b27e2fb9b527b6d71.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/ffaf22ba4903e74cc9227444f0e195f2.data.unityweb",
-        frameworkUrl: buildUrl + "/bee577f74e7ff11f72070b0029799909.framework.js.unityweb",
-        codeUrl: buildUrl + "/6f41dd3269f5465ffc763d8438f87354.wasm.unityweb",
+        dataUrl: buildUrl + "/7b3d5b0c3b9184838c5448d38708d05a.data.unityweb",
+        frameworkUrl: buildUrl + "/5a9e984083d21c8748df4cd0f303a6d2.framework.js.unityweb",
+        codeUrl: buildUrl + "/663c0a318d47a2c64bb3ae279f5d0265.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Word Travels",
         productName: "Word Travels",
-        productVersion: "23",
+        productVersion: "24",
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
         //    alert("error " + err + " occurred at line " + line);
@@ -198,7 +198,26 @@ var road = (() => {
         
       }
 
-      var opened = Date.now();
+      var opened = Date.now(), up = new Promise(r => { window.gameUp = r; setTimeout(r, 30000); });
+
+      if (window.DecompressionStream && WebAssembly.compileStreaming) {
+        const sizes = { "5a9e984083d21c8748df4cd0f303a6d2.framework.js.unityweb": 456835, "663c0a318d47a2c64bb3ae279f5d0265.wasm.unityweb": 51113015, "7b3d5b0c3b9184838c5448d38708d05a.data.unityweb": 35819077 }, plain = window.fetch.bind(window);
+        const open = (r, type, size) => {
+          const h = new Headers(r.headers); h.set("Content-Type", type); h.delete("Content-Encoding"); if (size) h.set("Content-Length", size);
+          return new Response(r.headers.get("Content-Encoding") ? r.body : r.body.pipeThrough(new DecompressionStream("gzip")), { status: 200, headers: h });
+        };
+        let code;
+        window.fetch = (what, how) => {
+          const url = typeof what == "string" ? what : what.url;
+          if (url.endsWith(config.codeUrl)) return code.then(() => new Response(new Uint8Array(1), { headers: { "Content-Length": 1 } })); // Unity need not see it
+          const unpack = url.endsWith(config.dataUrl) || url.endsWith(config.frameworkUrl);
+          return unpack ? plain(what, how).then(r => r.status == 200 ? open(r, "application/octet-stream", sizes[url.slice(url.lastIndexOf("/") + 1)]) : r) : plain(what, how);
+        };
+        code = plain(config.codeUrl).then(r => { if (!r.ok) throw new Error("The game could not be downloaded (" + r.status + ")"); return WebAssembly.compileStreaming(open(r, "application/wasm")); });
+        code.catch(e => alert(e.message));
+        config.instantiateWasm = (imports, done) => { code.then(m => WebAssembly.instantiate(m, imports)).then(i => done(i)); return {}; };
+        config.cacheControl = url => url.endsWith(config.dataUrl) ? "immutable" : /\.bundle/.test(url) ? "must-revalidate" : "no-store"; // its name changes whenever it does
+      }
 
       var script = document.createElement("script");
       script.src = loaderUrl;
@@ -206,7 +225,7 @@ var road = (() => {
         createUnityInstance(canvas, config, (progress) => {
           road(progress);
               }).then((unityInstance) => {
-                var wait = Math.max(400, 1500 - (Date.now() - opened)); road(1, wait * 0.9); setTimeout(() => { var s = document.querySelector("#splash"); s.style.opacity = 0; setTimeout(() => s.remove(), 600); }, wait);
+                up.then(() => { var wait = Math.max(400, 1500 - (Date.now() - opened)); road(1, wait * 0.9); setTimeout(() => { var s = document.querySelector("#splash"); s.style.opacity = 0; setTimeout(() => s.remove(), 600); }, wait); });
                 document.querySelector("#unity-fullscreen-button").onclick = () => {
                   unityInstance.SetFullscreen(1);
                 };
