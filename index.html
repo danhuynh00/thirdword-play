@@ -142,16 +142,16 @@ var road = (() => {
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/2304ea8d731e5921b2adc5da0fe0062c.loader.js";
+      var loaderUrl = buildUrl + "/00d5e34cf8d5037b13253e75fd63225a.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/cecf727a3fcd93889c585b7544aac58b.data.unityweb",
+        dataUrl: buildUrl + "/47d34dac8f5bbb9bebc6e1abd6031262.data.unityweb",
         frameworkUrl: buildUrl + "/439150dfdeb2b70654d40127861e316b.framework.js.unityweb",
-        codeUrl: buildUrl + "/748640e76fba6df49f2453f5aa1310aa.wasm.unityweb",
+        codeUrl: buildUrl + "/1622f8470b45ae35bb495e3319b37ce8.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Word Travels",
         productName: "Word Travels",
-        productVersion: "26",
+        productVersion: "28",
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
         //    alert("error " + err + " occurred at line " + line);
@@ -201,7 +201,7 @@ var road = (() => {
       var opened = Date.now(), up = new Promise(r => { window.gameUp = r; setTimeout(r, 30000); });
 
       if (window.DecompressionStream && WebAssembly.compileStreaming) {
-        const sizes = { "439150dfdeb2b70654d40127861e316b.framework.js.unityweb": 456835, "748640e76fba6df49f2453f5aa1310aa.wasm.unityweb": 51204837, "cecf727a3fcd93889c585b7544aac58b.data.unityweb": 65681000 }, plain = window.fetch.bind(window);
+        const sizes = { "1622f8470b45ae35bb495e3319b37ce8.wasm.unityweb": 51218378, "439150dfdeb2b70654d40127861e316b.framework.js.unityweb": 456835, "47d34dac8f5bbb9bebc6e1abd6031262.data.unityweb": 66859629 }, plain = window.fetch.bind(window);
         const open = (r, type, size) => {
           const h = new Headers(r.headers); h.set("Content-Type", type); h.delete("Content-Encoding"); if (size) h.set("Content-Length", size);
           return new Response(r.headers.get("Content-Encoding") ? r.body : r.body.pipeThrough(new DecompressionStream("gzip")), { status: 200, headers: h });
