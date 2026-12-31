@@ -146,16 +146,16 @@ var road = (() => {
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/f04db8f132eb5065581b9060745ca96a.loader.js";
+      var loaderUrl = buildUrl + "/c8ad3ddbbe726a00359c6ed21f18d502.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/e95644cd558e8f9051f6e18c31e3dbd7.data.unityweb",
-        frameworkUrl: buildUrl + "/7a181404f355a325d785e0690f1cd9e6.framework.js.unityweb",
-        codeUrl: buildUrl + "/c92b2749bbd860398416956679de0ce9.wasm.unityweb",
+        dataUrl: buildUrl + "/6b8795dcad7060550c1ee3411671ee83.data.unityweb",
+        frameworkUrl: buildUrl + "/c6f36f7b3746c591a9984894aa3d4411.framework.js.unityweb",
+        codeUrl: buildUrl + "/bd1c80bdc629b6e1269fd759e85d2d12.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Word Travels",
         productName: "Word Travels",
-        productVersion: "32",
+        productVersion: "33",
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
         //    alert("error " + err + " occurred at line " + line);
@@ -205,7 +205,7 @@ var road = (() => {
       var opened = Date.now() + 1500, maker = document.querySelector("#maker"); setTimeout(() => { maker.style.opacity = 0; setTimeout(() => maker.remove(), 450); }, 1500); var up = new Promise(r => { window.gameUp = r; setTimeout(r, 30000); });
 
       if (window.DecompressionStream && WebAssembly.compileStreaming) {
-        const sizes = { "7a181404f355a325d785e0690f1cd9e6.framework.js.unityweb": 459005, "c92b2749bbd860398416956679de0ce9.wasm.unityweb": 51711400, "e95644cd558e8f9051f6e18c31e3dbd7.data.unityweb": 70196426 }, plain = window.fetch.bind(window);
+        const sizes = { "6b8795dcad7060550c1ee3411671ee83.data.unityweb": 70197522, "bd1c80bdc629b6e1269fd759e85d2d12.wasm.unityweb": 51717465, "c6f36f7b3746c591a9984894aa3d4411.framework.js.unityweb": 459005 }, plain = window.fetch.bind(window);
         const open = (r, type, size) => {
           const h = new Headers(r.headers); h.set("Content-Type", type); h.delete("Content-Encoding"); if (size) h.set("Content-Length", size);
           return new Response(r.headers.get("Content-Encoding") ? r.body : r.body.pipeThrough(new DecompressionStream("gzip")), { status: 200, headers: h });
